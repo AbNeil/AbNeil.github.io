@@ -133,43 +133,42 @@ latest_posts:
   }
 }
 
-.career-timeline { clear: both; padding-top: 1.5rem; margin-bottom: 2rem; }
+.career-timeline { clear: both; padding-top: 1.5rem; margin-bottom: 2.5rem; }
 #career-timeline-title { font-weight: 750; }
-.career-timeline-note { color: var(--global-text-color-light); font-size: .84rem; margin: .25rem 0 1.3rem; }
-.career-map { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: auto 54px auto; gap: 0 .8rem; position: relative; }
-.career-map::before { content: ""; grid-column: 1 / -1; grid-row: 2; align-self: center; height: 5px; border-radius: 5px; background: linear-gradient(90deg,#725f8a,#3577a3,#557b4e,#234e75); margin: 0 8%; z-index: 0; }
+.career-map { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: auto 56px auto; gap: 0 1.4rem; position: relative; margin-top: 1.5rem; }
+.career-map::before { content: ""; grid-column: 1 / -1; grid-row: 2; align-self: center; height: 4px; border-radius: 4px; background: linear-gradient(90deg,#725f8a,#3577a3,#557b4e,#234e75); margin: 0 8%; }
 .career-year-group { display: contents; }
-.career-year { grid-column: var(--milestone-column); grid-row: 2; align-self: center; justify-self: center; background: var(--year-color); color: #fff; border: 3px solid var(--global-bg-color,#fff); font-size: .94rem; font-weight: 750; padding: .35rem .8rem; border-radius: 24px; z-index: 1; box-shadow: 0 0 0 1px var(--year-color); }
-.career-side { grid-column: var(--milestone-column); display: flex; flex-direction: column; gap: .55rem; position: relative; min-width: 0; }
-.career-above { grid-row: 1; align-self: end; padding-bottom: 14px; }
-.career-below { grid-row: 3; align-self: start; padding-top: 14px; }
-.career-side:not(:empty)::before { content: ""; position: absolute; left: 50%; border-left: 2px dotted var(--year-color); height: 20px; }
-.career-above::before { bottom: -6px; }
-.career-below::before { top: -6px; }
-.career-node { display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; padding: .7rem .55rem; border: 1px solid var(--global-divider-color,#cbd5e1); border-top: 3px solid var(--career-accent); border-radius: 9px; background: var(--global-card-bg-color,#f5f6f7); background-image: linear-gradient(color-mix(in srgb,var(--career-accent) 8%,transparent),color-mix(in srgb,var(--career-accent) 8%,transparent)); min-width: 0; }
-.career-node .career-mark { flex: 0 0 58px; width: 58px; height: 58px; aspect-ratio: 1; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid var(--career-accent); border-radius: 50%; background: var(--career-accent); color: #fff; font-size: .65rem; font-weight: 800; }
-.career-node .career-logo { background: #fff; border: 1px solid rgba(100,116,139,.24); padding: 7px; overflow: hidden; }
+.career-year { grid-column: var(--milestone-column); grid-row: 2; align-self: center; justify-self: center; background: var(--global-bg-color,#fff); color: var(--global-text-color); border: 3px solid var(--year-color); font-size: .94rem; font-weight: 750; padding: .35rem .7rem; border-radius: 24px; z-index: 1; }
+.career-side { grid-column: var(--milestone-column); display: flex; flex-direction: column; gap: 1.3rem; position: relative; min-width: 0; }
+.career-above { grid-row: 1; align-self: end; padding-bottom: 24px; }
+.career-below { grid-row: 3; align-self: start; padding-top: 24px; }
+.career-side:not(:empty)::before { content: ""; position: absolute; left: 50%; border-left: 2px dotted var(--year-color); height: 24px; }
+.career-above::before { bottom: 0; }
+.career-below::before { top: 0; }
+.career-node { display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; min-width: 0; }
+.career-node .career-mark { flex: 0 0 58px; width: 58px; height: 58px; aspect-ratio: 1; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid var(--career-accent); border-radius: 50%; background: var(--career-accent); color: #fff; font-size: .65rem; font-weight: 800; }
+.career-node .career-logo { background: #fff; padding: 6px; overflow: hidden; }
 .career-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .career-node .career-logo-setu { background: #173f5f; border-color: #173f5f; }
 .career-content { min-width: 0; width: 100%; }
-.career-date { color: var(--global-text-color-light); font-size: .74rem; font-weight: 600; }
-.career-role { font-size: .89rem; line-height: 1.35; font-weight: 700; color: var(--global-text-color); margin: .25rem 0; }
-.career-org { font-size: .78rem; line-height: 1.4; overflow-wrap: anywhere; color: var(--global-text-color); }
-.career-status { display: inline-block; font-size: .62rem; font-weight: 700; padding: .1rem .35rem; border-radius: 10px; background: #dce8e4; color: #245646; }
-.career-details { text-align: left; font-size: .76rem; margin-top: .45rem; }
+.career-date { color: var(--global-text-color-light); font-size: .76rem; font-weight: 600; }
+.career-role { font-size: .92rem; line-height: 1.3; font-weight: 750; color: var(--career-accent); margin: .25rem 0; }
+html[data-theme="dark"] .career-role { color: var(--global-text-color); }
+.career-org { font-size: .82rem; line-height: 1.4; overflow-wrap: anywhere; color: var(--global-text-color); }
+.career-status { display: inline-block; font-size: .64rem; font-weight: 700; padding: .1rem .35rem; border-radius: 10px; background: #dce8e4; color: #245646; }
+.career-details { text-align: left; font-size: .78rem; margin-top: .35rem; }
 .career-details summary { cursor: pointer; color: var(--global-text-color-light); text-align: center; }
 .career-details p { margin: .35rem 0 0; color: var(--global-text-color); }
 @media(max-width: 767px) {
   .career-map { display: block; padding-left: 1.1rem; border-left: 3px solid #9cabb7; margin-left: .6rem; }
   .career-map::before { display: none; }
-  .career-year-group { display: flex; flex-direction: column; gap: .65rem; margin-bottom: 1.15rem; }
+  .career-year-group { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
   .career-year { align-self: flex-start; order: -1; margin-left: -1.85rem; }
-  .career-side { padding: 0; }
+  .career-side { padding: 0; gap: 1.1rem; }
   .career-side:empty, .career-side::before { display: none; }
-  .career-node { flex-direction: row; align-items: flex-start; text-align: left; padding: .8rem; border-top: 1px solid var(--global-divider-color,#cbd5e1); border-left: 3px solid var(--career-accent); gap: .7rem; }
+  .career-node { flex-direction: row; align-items: flex-start; text-align: left; gap: .85rem; }
   .career-details summary { text-align: left; }
 }
-
 
 .news .table, .news .table > :not(caption) > * > * { color: var(--global-text-color); }
 .news .table td { opacity: .88; }
@@ -210,7 +209,6 @@ Previously, I worked with the University of Galway's Institute for Data and AI R
 
 <section class="career-timeline" aria-labelledby="career-timeline-title">
 <h2 id="career-timeline-title">Career &amp; Research Timeline</h2>
-<p class="career-timeline-note">Milestones grouped by starting year; individual dates show the duration of each appointment.</p>
 <div class="career-map">
 <div class="career-year-group" style="--milestone-column:1;--year-color:#725f8a"><div class="career-year">2017</div><div class="career-side career-above"><article class="career-node" style="--career-accent:#725f8a"><span class="career-mark career-logo" aria-hidden="true"><img src="/assets/img/education-jeonbuk.png" alt="" loading="lazy"></span><div class="career-content"><div class="career-date">Mar 2017 – Jun 2019</div><div class="career-role">Associate Researcher</div><div class="career-org"><a href="https://www.jbnu.ac.kr/en/">Jeonbuk National University · South Korea</a></div><details class="career-details"><summary>Research &amp; activities</summary><p>Computer vision research.</p></details></div></article></div><div class="career-side career-below"></div></div>
 <div class="career-year-group" style="--milestone-column:2;--year-color:#3577a3"><div class="career-year">2022</div><div class="career-side career-above"><article class="career-node" style="--career-accent:#a34d55"><span class="career-mark career-logo" aria-hidden="true"><img src="/assets/img/career-huawei.svg" alt="" loading="lazy"></span><div class="career-content"><div class="career-date">Jan 2022 – Aug 2022</div><div class="career-role">Research Intern</div><div class="career-org">Huawei Research Ireland</div><details class="career-details"><summary>Research &amp; activities</summary><p>Digital twin research and cloud network simulation.</p></details></div></article></div><div class="career-side career-below"><article class="career-node" style="--career-accent:#3577a3"><span class="career-mark career-logo" aria-hidden="true"><img src="/assets/img/career-zerve.svg" alt="" loading="lazy"></span><div class="career-content"><div class="career-date">Sept 2022 – Jul 2023</div><div class="career-role">Data Scientist</div><div class="career-org">Zerve AI · Ireland</div><details class="career-details"><summary>Research &amp; activities</summary><p>Applied machine learning and predictive analytics.</p></details></div></article></div></div>
