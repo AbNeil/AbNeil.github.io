@@ -8,13 +8,13 @@ nav_order: 5
 ---
 
 <p>
-  <a class="btn btn-sm btn-outline-primary" href="{{ '/assets/pdf/CV_Abdul.pdf' | relative_url }}" target="_blank" rel="noopener">
+  <a class="btn btn-sm btn-outline-primary" href="{{ '/assets/pdf/CV_Abdul_2026.pdf' | relative_url }}" target="_blank" rel="noopener">
     Open or download CV
   </a>
 </p>
 
 <iframe
-  src="{{ '/assets/pdf/CV_Abdul.pdf' | relative_url }}"
+  src="{{ '/assets/pdf/CV_Abdul_2026.pdf' | relative_url }}"
   title="Abdul Wahid curriculum vitae"
   width="100%"
   height="1100"
@@ -22,6 +22,6 @@ nav_order: 5
 >
   <p>
     Your browser cannot display the PDF.
-    <a href="{{ '/assets/pdf/CV_Abdul.pdf' | relative_url }}">Download the CV</a>.
+    <a href="{{ '/assets/pdf/CV_Abdul_2026.pdf' | relative_url }}">Download the CV</a>.
   </p>
 </iframe>
