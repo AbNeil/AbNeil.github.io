@@ -146,7 +146,7 @@ latest_posts:
 .career-label { text-align: center; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--global-text-color-light); margin: .45rem 0 .65rem; }
 .career-past-label { text-align: left; border-top: 1px solid var(--global-divider-color, #cbd5e1); padding-top: 1rem; }
 .career-history { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
-.career-mark { flex: 0 0 58px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid #b7c5d1; border-radius: 6px; background: #e8edf1; color: #173f5f; font-size: .62rem; font-weight: 800; letter-spacing: .02em; }
+.career-mark { flex: 0 0 58px; width: 58px; height: 58px; aspect-ratio: 1; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid #b7c5d1; border-radius: 50%; background: #e8edf1; color: #173f5f; font-size: .62rem; font-weight: 800; letter-spacing: .02em; }
 .career-content { flex: 1; min-width: 0; }
 .career-date { color: var(--global-text-color-light); font-size: .76rem; font-weight: 500; }
 .career-role { font-size: .95rem; font-weight: 700; color: var(--global-theme-color); margin: .15rem 0; }
@@ -161,7 +161,7 @@ latest_posts:
 #career-timeline-title { font-weight: 750; }
 .career-node { --career-accent: #49677e; --career-tint: rgba(73,103,126,.09); border-left: 4px solid var(--career-accent); background: var(--global-card-bg-color, #f5f6f7); background-image: linear-gradient(var(--career-tint), var(--career-tint)); }
 .career-node .career-mark { background: var(--career-accent); border-color: var(--career-accent); color: #fff; }
-.career-node .career-logo { flex: 0 0 64px; height: 44px; background: #fff; border: 1px solid rgba(100,116,139,.24); padding: 5px; overflow: hidden; }
+.career-node .career-logo { background: #fff; border: 1px solid rgba(100,116,139,.24); padding: 7px; overflow: hidden; }
 .career-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .career-node .career-logo-setu { background: #173f5f; border-color: #173f5f; }
 .career-primary .career-node { --career-accent: #234e75; --career-tint: rgba(35,78,117,.12); border: 2px solid var(--career-accent); border-left-width: 5px; }
