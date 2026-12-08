@@ -92,7 +92,7 @@ _styles: |
   let lastStage;
   function render() {
     const year = Number(slider.value);
-    const index = milestones.findIndex(([start, end]) => year >= start && (year < end || year === 2023));
+    const index = milestones.reduce((found, [start, end], i) => year >= start && year <= end ? i : found, -1);
     const milestone = milestones[index];
     const age = year - 1988;
     const total = milestones.reduce((sum, [start, end]) => sum + Math.max(0, Math.min(year, end) - start), 0);
