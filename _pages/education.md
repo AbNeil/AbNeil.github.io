@@ -29,6 +29,23 @@ _styles: |
 .study-story button:focus-visible,.study-story input:focus-visible{outline:2px solid var(--global-text-color,#222);outline-offset:3px}
 .study-story [hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.study-stage.study-step-in{animation:study-reveal 260ms ease-out}@keyframes study-reveal{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}}
+
+.study-atlas { margin: 1.15rem 0; border: 1px solid var(--rail); border-radius: 1rem; overflow: hidden; background: var(--global-bg-color,#fff); }
+.study-atlas-label { display:flex; justify-content:space-between; gap:.45rem 1rem; flex-wrap:wrap; padding:.7rem 1rem 0; }
+.study-atlas-label span { font-size:.8rem; }
+#study-atlas { display:block; width:100%; height:auto; }
+.study-trail-base,.study-trail-done { fill:none; stroke-width:3; stroke-linecap:round; }
+.study-trail-base { stroke:currentColor; opacity:.26; stroke-dasharray:1 7; }
+.study-trail-done { stroke:#3a9496; }
+.study-stop circle { fill:var(--global-bg-color,#fff); stroke:#3a9496; stroke-width:1.3; }
+.study-stop.active circle { stroke-width:3; fill:color-mix(in srgb,#3a9496 16%,var(--global-bg-color,#fff)); }
+.study-stop text { fill:currentColor; text-anchor:middle; font-size:17px; font-weight:700; }
+.study-stop .study-place { font-size:14px; font-weight:400; }
+.study-moving-dot { fill:#d69331; stroke:var(--global-bg-color,#fff); stroke-width:3; }
+@media(prefers-reduced-motion:no-preference) { #study-traveller { transition:transform .35s ease; } .study-trail-done { transition:stroke-dasharray .35s ease; } }
+.study-duration { display:flex; height:.55rem; border-radius:10px; overflow:hidden; border:1px solid var(--rail); margin:.8rem 0 .3rem; }
+.study-duration span { flex:var(--years) 1 0; background:var(--tone,#3a9496); }
+.study-duration .study-gap { background:var(--rail); }
 </style>
 
 <section class="study-story" aria-labelledby="study-story-title">
@@ -36,6 +53,26 @@ _styles: |
   <h1 id="study-story-title">My education journey</h1>
   <p>From starting school at age three in Srinagar to completing my PhD studies in Galway.</p>
   <div id="study-interactive" hidden>
+    <div class="study-atlas">
+      <div class="study-atlas-label"><strong>From Srinagar to Galway</strong><span>Illustrated route · not to scale</span></div>
+      <svg id="study-atlas" viewBox="0 0 622 210" role="img" aria-label="A route connecting five education milestones in Srinagar, Jammu, South Korea and Ireland">
+        <defs>
+          <pattern id="study-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="currentColor" opacity=".09"/></pattern>
+          <symbol id="study-campus" viewBox="0 0 24 24"><path d="M2 10 12 4l10 6M4 10h16M6 11v7m6-7v7m6-7v7M3 20h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        </defs>
+        <rect width="622" height="210" rx="16" fill="url(#study-grid)"/>
+        <path class="study-trail-base" d="M65 128 Q119 61 188 94"/><path class="study-trail-done" d="M65 128 Q119 61 188 94" pathLength="1" stroke-dasharray="0 1"/>
+        <path class="study-trail-base" d="M188 94 Q247 60 311 134"/><path class="study-trail-done" d="M188 94 Q247 60 311 134" pathLength="1" stroke-dasharray="0 1"/>
+        <path class="study-trail-base" d="M311 134 Q367 35 434 69"/><path class="study-trail-done" d="M311 134 Q367 35 434 69" pathLength="1" stroke-dasharray="0 1"/>
+        <path class="study-trail-base" d="M434 69 Q506 25 557 106"/><path class="study-trail-done" d="M434 69 Q506 25 557 106" pathLength="1" stroke-dasharray="0 1"/>
+        <g class="study-stop"><circle cx="65" cy="128" r="17"/><use href="#study-campus" x="54" y="117" width="22" height="22"/><text x="65" y="166">Burn Hall</text><text class="study-place" x="65" y="184">Srinagar</text></g>
+        <g class="study-stop"><circle cx="188" cy="94" r="17"/><use href="#study-campus" x="177" y="83" width="22" height="22"/><text x="188" y="132">IMI</text><text class="study-place" x="188" y="150">Srinagar</text></g>
+        <g class="study-stop"><circle cx="311" cy="134" r="17"/><use href="#study-campus" x="300" y="123" width="22" height="22"/><text x="311" y="172">BGSBU</text><text class="study-place" x="311" y="190">Jammu</text></g>
+        <g class="study-stop"><circle cx="434" cy="69" r="17"/><use href="#study-campus" x="423" y="58" width="22" height="22"/><text x="434" y="107">Chonbuk</text><text class="study-place" x="434" y="125">South Korea</text></g>
+        <g class="study-stop"><circle cx="557" cy="106" r="17"/><use href="#study-campus" x="546" y="95" width="22" height="22"/><text x="557" y="144">Galway</text><text class="study-place" x="557" y="162">Ireland</text></g>
+        <g id="study-traveller" style="transform:translate(65px,128px)"><circle r="8" class="study-moving-dot"/></g>
+      </svg>
+    </div>
     <ol class="study-route" aria-label="Jump to a milestone">
       <li><button type="button" data-year="1991">School</button></li>
       <li><button type="button" data-year="2004">Higher secondary</button></li>
@@ -54,6 +91,10 @@ _styles: |
       <input id="study-year" type="range" min="1991" max="2023" value="1991" step="1">
       <output id="study-year-value" for="study-year">1991</output>
     </div>
+    <div class="study-duration" role="img" aria-label="Education periods total 25 years; gaps between programmes total seven years">
+      <span style="--years:13;--tone:#35898b"></span><span style="--years:2;--tone:#5975a9"></span><span class="study-gap" style="--years:2"></span><span style="--years:4;--tone:#735b9b"></span><span class="study-gap" style="--years:2"></span><span style="--years:2;--tone:#a46350"></span><span class="study-gap" style="--years:3"></span><span style="--years:4;--tone:#397255"></span>
+    </div>
+    <p class="study-note">1991–2023 · Colour shows time in education; grey shows gaps between programmes.</p>
     <dl class="study-stats">
       <div><dt>Age that year</dt><dd id="study-age"></dd></div>
       <div><dt>Years in education</dt><dd id="study-total"></dd></div>
@@ -88,11 +129,27 @@ _styles: |
   const play = get('play');
   const stage = get('stage');
   const buttons = [...get('interactive').querySelectorAll('[data-year]')];
+
+  const trails = [...get('atlas').querySelectorAll('.study-trail-done')];
+  const stops = [...get('atlas').querySelectorAll('.study-stop')];
+  const travel = [[2003, 2004], [2006, 2008], [2012, 2014], [2016, 2019]];
+  function drawRoute(year, index) {
+    let point = trails[0].getPointAtLength(0);
+    trails.forEach((trail, i) => {
+      const [start, end] = travel[i];
+      const fraction = Math.max(0, Math.min(1, (year - start) / (end - start)));
+      trail.setAttribute('stroke-dasharray', fraction + ' 1');
+      if (fraction > 0) point = trail.getPointAtLength(fraction * trail.getTotalLength());
+    });
+    get('traveller').style.transform = 'translate(' + point.x + 'px,' + point.y + 'px)';
+    stops.forEach((stop, i) => stop.classList.toggle('active', i === index));
+  }
   let timer = null;
   let lastStage;
   function render() {
     const year = Number(slider.value);
     const index = milestones.reduce((found, [start, end], i) => year >= start && year <= end ? i : found, -1);
+    drawRoute(year, index);
     const milestone = milestones[index];
     const age = year - 1988;
     const total = milestones.reduce((sum, [start, end]) => sum + Math.max(0, Math.min(year, end) - start), 0);
