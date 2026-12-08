@@ -17,7 +17,7 @@ _styles: |
 .study-route button,.study-play{border:1px solid var(--rail);border-radius:1.5rem;padding:.45rem .8rem;background:var(--global-bg-color,#fff);color:var(--global-text-color,#222);font:inherit;cursor:pointer}
 .study-route button[aria-current="step"],.study-play{background:var(--ink);border-color:var(--ink);color:#fff}
 .study-stage{border-inline-start:4px solid var(--ink);padding:.5rem 0 .5rem 1rem;margin:1rem 0;min-height:6rem}
-.study-stage h2{font-size:1.45rem;font-weight:700;margin:.15rem 0}
+.study-stage h2{font-size:1.45rem;font-weight:450;font-style:italic;margin:.15rem 0}
 .study-stage p{margin:0}
 .study-controls{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
 .study-controls input{accent-color:var(--ink);flex:1;min-width:10rem}
@@ -37,8 +37,12 @@ _styles: |
 .study-trail-done { stroke:#3a9496; }
 .study-stop circle { fill:var(--global-bg-color,#fff); stroke:#3a9496; stroke-width:1.3; }
 .study-stop.active circle { stroke-width:3; fill:color-mix(in srgb,#3a9496 16%,var(--global-bg-color,#fff)); }
-.study-stop text { fill:currentColor; text-anchor:middle; font-size:17px; font-weight:700; }
-.study-stop .study-place { font-size:14px; font-weight:400; }
+.study-stop text { fill:currentColor; text-anchor:middle; font-size:17px; font-weight:450; font-style:italic; }
+.study-stop .study-place { font-size:14px; font-weight:400; font-style:normal; }
+.study-stop use { color: #246b72; }
+.study-stop.active use { color: #a45d19; }
+html[data-theme="dark"] .study-stop use { color:#82d0cf; }
+html[data-theme="dark"] .study-stop.active use { color:#f3bd78; }
 .study-moving-dot { fill:#d69331; stroke:var(--global-bg-color,#fff); stroke-width:3; }
 @media(prefers-reduced-motion:no-preference) { #study-traveller { transition:transform .35s ease; } .study-trail-done { transition:stroke-dasharray .35s ease; } }
 .study-duration { display:flex; height:.55rem; border-radius:10px; overflow:hidden; border:1px solid var(--rail); margin:.8rem 0 .3rem; }
@@ -56,7 +60,11 @@ _styles: |
       <svg id="study-atlas" viewBox="0 0 622 210" role="img" aria-label="A route connecting five education milestones in Srinagar, Jammu, South Korea and Ireland">
         <defs>
           <pattern id="study-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="currentColor" opacity=".09"/></pattern>
-          <symbol id="study-campus" viewBox="0 0 24 24"><path d="M2 10 12 4l10 6M4 10h16M6 11v7m6-7v7m6-7v7M3 20h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="study-icon-school" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 9v11h14V9M10 20v-5h4v5M8 12h.01m8 0h.01" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="study-icon-book" viewBox="0 0 24 24"><path d="M12 6v14M12 7C9 5 6 5 3 6v12c3-1 6-1 9 1 3-2 6-2 9-1V6c-3-1-6-1-9 1Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="study-icon-engineering" viewBox="0 0 24 24"><path d="M8 3v3m8-3v3M8 18v3m8-3v3M3 8h3m-3 8h3m12-8h3m-3 8h3M6 6h12v12H6zM10 10h4v4h-4z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="study-icon-masters" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9Zm4 2v5c4 3 8 3 12 0v-5m4-2v7" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="study-icon-research" viewBox="0 0 24 24"><path d="M10 4h4m-3 0v6l-4 7a2 2 0 0 0 2 3h6a2 2 0 0 0 2-3l-4-7V4M9 15h6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         </defs>
         <g aria-hidden="true" opacity=".24"><rect x="0" y="16" width="138" height="158" fill="#edaa50"/><path d="M0 119h138" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="138" y="45" width="77" height="130" fill="#7eb9ad"/><path d="M138 130h77" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="215" y="28" width="116" height="147" fill="#e38681"/><path d="M215 124h116" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="331" y="12" width="119" height="163" fill="#86afdb"/><path d="M331 118h119" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="450" y="35" width="172" height="140" fill="#a59bc9"/><path d="M450 126h172" stroke="var(--global-bg-color,#fff)" stroke-width="2"/></g>
         <rect width="622" height="210" rx="16" fill="url(#study-grid)"/>
@@ -64,11 +72,11 @@ _styles: |
         <path class="study-trail-base" d="M188 94 Q247 60 311 134"/><path class="study-trail-done" d="M188 94 Q247 60 311 134" pathLength="1" stroke-dasharray="0 1"/>
         <path class="study-trail-base" d="M311 134 Q367 35 434 69"/><path class="study-trail-done" d="M311 134 Q367 35 434 69" pathLength="1" stroke-dasharray="0 1"/>
         <path class="study-trail-base" d="M434 69 Q506 25 557 106"/><path class="study-trail-done" d="M434 69 Q506 25 557 106" pathLength="1" stroke-dasharray="0 1"/>
-        <g class="study-stop"><circle cx="65" cy="128" r="17"/><use href="#study-campus" x="54" y="117" width="22" height="22"/><text x="65" y="166">Burn Hall</text><text class="study-place" x="65" y="184">Srinagar</text></g>
-        <g class="study-stop"><circle cx="188" cy="94" r="17"/><use href="#study-campus" x="177" y="83" width="22" height="22"/><text x="188" y="132">IMI</text><text class="study-place" x="188" y="150">Srinagar</text></g>
-        <g class="study-stop"><circle cx="311" cy="134" r="17"/><use href="#study-campus" x="300" y="123" width="22" height="22"/><text x="311" y="172">BGSBU</text><text class="study-place" x="311" y="190">Jammu</text></g>
-        <g class="study-stop"><circle cx="434" cy="69" r="17"/><use href="#study-campus" x="423" y="58" width="22" height="22"/><text x="434" y="107">Chonbuk</text><text class="study-place" x="434" y="125">South Korea</text></g>
-        <g class="study-stop"><circle cx="557" cy="106" r="17"/><use href="#study-campus" x="546" y="95" width="22" height="22"/><text x="557" y="144">Galway</text><text class="study-place" x="557" y="162">Ireland</text></g>
+        <g class="study-stop"><circle cx="65" cy="128" r="17"/><use href="#study-icon-school" x="54" y="117" width="22" height="22"/><text x="65" y="166">Burn Hall</text><text class="study-place" x="65" y="184">Srinagar</text></g>
+        <g class="study-stop"><circle cx="188" cy="94" r="17"/><use href="#study-icon-book" x="177" y="83" width="22" height="22"/><text x="188" y="132">IMI</text><text class="study-place" x="188" y="150">Srinagar</text></g>
+        <g class="study-stop"><circle cx="311" cy="134" r="17"/><use href="#study-icon-engineering" x="300" y="123" width="22" height="22"/><text x="311" y="172">BGSBU</text><text class="study-place" x="311" y="190">Jammu</text></g>
+        <g class="study-stop"><circle cx="434" cy="69" r="17"/><use href="#study-icon-masters" x="423" y="58" width="22" height="22"/><text x="434" y="107">Chonbuk</text><text class="study-place" x="434" y="125">South Korea</text></g>
+        <g class="study-stop"><circle cx="557" cy="106" r="17"/><use href="#study-icon-research" x="546" y="95" width="22" height="22"/><text x="557" y="144">Galway</text><text class="study-place" x="557" y="162">Ireland</text></g>
         <g id="study-traveller" style="transform:translate(65px,128px)"><defs><clipPath id="study-portrait-clip"><circle cy="-21" r="17"/></clipPath></defs><path d="M0 0V-5" stroke="#ad6c1e" stroke-width="2"/><circle cy="-21" r="19" fill="#ad6c1e"/><image href="{{ '/assets/img/profile-ati-2026-clean.jpeg' | relative_url }}" x="-17" y="-38" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#study-portrait-clip)"/><circle r="4" class="study-moving-dot"/></g>
       </svg>
     </div>
