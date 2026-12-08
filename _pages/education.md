@@ -32,6 +32,10 @@ _styles: |
 .study-atlas-label { display:flex; justify-content:space-between; gap:.45rem 1rem; flex-wrap:wrap; padding:.7rem 1rem 0; }
 .study-atlas-label span { font-size:.8rem; }
 #study-atlas { display:block; width:100%; height:auto; }
+#study-map-tiles { opacity:.33; pointer-events:none; }
+html[data-theme="dark"] #study-map-tiles { opacity:.19; }
+.study-map-credit { text-align:right; padding:0 .65rem .35rem; font-size:.73rem; }
+.study-stop text { paint-order:stroke; stroke:var(--global-bg-color,#fff); stroke-width:3px; stroke-linejoin:round; }
 .study-trail-base,.study-trail-done { fill:none; stroke-width:3; stroke-linecap:round; }
 .study-trail-base { stroke:currentColor; opacity:.26; stroke-dasharray:1 7; }
 .study-trail-done { stroke:#3a9496; }
@@ -56,7 +60,7 @@ html[data-theme="dark"] .study-stop.active use { color:#f3bd78; }
   <p>From school to university.</p>
   <div id="study-interactive" hidden>
     <div class="study-atlas">
-      <div class="study-atlas-label"><strong>From Srinagar to Galway</strong><span>Illustrated route · not to scale</span></div>
+      <div class="study-atlas-label"><strong>From Srinagar to Galway</strong><span>Map backdrop: <span id="study-map-place">Srinagar</span> · route not to scale</span></div>
       <svg id="study-atlas" viewBox="0 0 622 210" role="img" aria-label="A route connecting five education milestones in Srinagar, Jammu, South Korea and Ireland">
         <defs>
           <pattern id="study-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="currentColor" opacity=".09"/></pattern>
@@ -66,6 +70,7 @@ html[data-theme="dark"] .study-stop.active use { color:#f3bd78; }
           <symbol id="study-icon-masters" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9Zm4 2v5c4 3 8 3 12 0v-5m4-2v7" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
           <symbol id="study-icon-research" viewBox="0 0 24 24"><path d="M10 4h4m-3 0v6l-4 7a2 2 0 0 0 2 3h6a2 2 0 0 0 2-3l-4-7V4M9 15h6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         </defs>
+        <g id="study-map-tiles" aria-hidden="true"></g>
         <g aria-hidden="true" opacity=".24"><rect x="0" y="16" width="138" height="158" fill="#edaa50"/><path d="M0 119h138" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="138" y="45" width="77" height="130" fill="#7eb9ad"/><path d="M138 130h77" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="215" y="28" width="116" height="147" fill="#e38681"/><path d="M215 124h116" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="331" y="12" width="119" height="163" fill="#86afdb"/><path d="M331 118h119" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="450" y="35" width="172" height="140" fill="#a59bc9"/><path d="M450 126h172" stroke="var(--global-bg-color,#fff)" stroke-width="2"/></g>
         <rect width="622" height="210" rx="16" fill="url(#study-grid)"/>
         <path class="study-trail-base" d="M65 128 Q119 61 188 94"/><path class="study-trail-done" d="M65 128 Q119 61 188 94" pathLength="1" stroke-dasharray="0 1"/>
@@ -79,6 +84,7 @@ html[data-theme="dark"] .study-stop.active use { color:#f3bd78; }
         <g class="study-stop"><circle cx="557" cy="106" r="17"/><use href="#study-icon-research" x="546" y="95" width="22" height="22"/><text x="557" y="144">Galway</text><text class="study-place" x="557" y="162">Ireland</text></g>
         <g id="study-traveller" style="transform:translate(65px,128px)"><defs><clipPath id="study-portrait-clip"><circle cy="-21" r="17"/></clipPath></defs><path d="M0 0V-5" stroke="#ad6c1e" stroke-width="2"/><circle cy="-21" r="19" fill="#ad6c1e"/><image href="{{ '/assets/img/profile-ati-2026-clean.jpeg' | relative_url }}" x="-17" y="-38" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#study-portrait-clip)"/><circle r="4" class="study-moving-dot"/></g>
       </svg>
+      <div class="study-map-credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></div>
     </div>
     <ol class="study-route" aria-label="Jump to a milestone">
       <li><button type="button" data-year="1991">School</button></li>
@@ -104,9 +110,9 @@ html[data-theme="dark"] .study-stop.active use { color:#f3bd78; }
     <p class="study-note">1991–2023 · Colour shows time in education; grey shows gaps between programmes.</p>
     <p class="study-score"><strong id="study-total"></strong> <span>years in education</span> <span aria-hidden="true">·</span> <strong id="study-share"></strong> <span>of my <strong id="study-age"></strong> years</span></p>
   </div>
-  <p><strong>25 years in education</strong> across five stages.</p>
+  <p><strong>25 years</strong> across five stages.</p>
   <details>
-    <summary>View all milestones</summary>
+    <summary>Milestones</summary>
     <ol>
       <li>1991–2004: Burn Hall School, Srinagar, Kashmir</li>
       <li>2004–2006: Higher secondary at IMI, Srinagar, Kashmir</li>
@@ -135,7 +141,40 @@ html[data-theme="dark"] .study-stop.active use { color:#f3bd78; }
   const trails = [...get('atlas').querySelectorAll('.study-trail-done')];
   const stops = [...get('atlas').querySelectorAll('.study-stop')];
   const travel = [[2003, 2004], [2006, 2008], [2012, 2014], [2016, 2019]];
+  const maps = [
+    ['Srinagar', 34.0837, 74.7973, 8],
+    ['Srinagar', 34.0837, 74.7973, 8],
+    ['Jammu', 32.7266, 74.8570, 8],
+    ['Jeonju, South Korea', 35.8242, 127.1480, 9],
+    ['Galway, Ireland', 53.2707, -9.0568, 9]
+  ];
+  let currentMap;
+  function showMap(year) {
+    const stageIndex = milestones.reduce((found, [start], i) => year >= start ? i : found, 0);
+    const [place, lat, lon, zoom] = maps[stageIndex];
+    if (currentMap === place) return;
+    currentMap = place;
+    get('map-place').textContent = place;
+    const layer = get('map-tiles');
+    layer.replaceChildren();
+    const scale = 2 ** zoom;
+    const phi = lat * Math.PI / 180;
+    const left = (lon + 180) / 360 * scale * 256 - 311;
+    const top = (1 - Math.asinh(Math.tan(phi)) / Math.PI) / 2 * scale * 256 - 105;
+    for (let x = Math.floor(left / 256); x * 256 < left + 622; x++) {
+      for (let y = Math.floor(top / 256); y * 256 < top + 210; y++) {
+        const tile = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+        tile.setAttribute('x', x * 256 - left);
+        tile.setAttribute('y', y * 256 - top);
+        tile.setAttribute('width', 256);
+        tile.setAttribute('height', 256);
+        tile.setAttribute('href', 'https://tile.openstreetmap.org/' + zoom + '/' + x + '/' + y + '.png');
+        layer.append(tile);
+      }
+    }
+  }
   function drawRoute(year, index) {
+    showMap(year);
     let point = trails[0].getPointAtLength(0);
     trails.forEach((trail, i) => {
       const [start, end] = travel[i];
