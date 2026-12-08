@@ -17,7 +17,7 @@ _styles: |
 .study-route button,.study-play{border:1px solid var(--rail);border-radius:1.5rem;padding:.45rem .8rem;background:var(--global-bg-color,#fff);color:var(--global-text-color,#222);font:inherit;cursor:pointer}
 .study-route button[aria-current="step"],.study-play{background:var(--ink);border-color:var(--ink);color:#fff}
 .study-stage{border-inline-start:4px solid var(--ink);padding:.5rem 0 .5rem 1rem;margin:1rem 0;min-height:6rem}
-.study-stage h2{font-size:1.45rem;font-weight:450;font-style:italic;margin:.15rem 0}
+.study-stage h2{font-size:1.1rem;font-weight:450;font-style:italic;margin:.15rem 0}
 .study-stage p{margin:0}
 .study-controls{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
 .study-controls input{accent-color:var(--ink);flex:1;min-width:10rem}
@@ -37,8 +37,8 @@ _styles: |
 .study-trail-done { stroke:#3a9496; }
 .study-stop circle { fill:var(--global-bg-color,#fff); stroke:#3a9496; stroke-width:1.3; }
 .study-stop.active circle { stroke-width:3; fill:color-mix(in srgb,#3a9496 16%,var(--global-bg-color,#fff)); }
-.study-stop text { fill:currentColor; text-anchor:middle; font-size:17px; font-weight:450; font-style:italic; }
-.study-stop .study-place { font-size:14px; font-weight:400; font-style:normal; }
+.study-stop text { fill:currentColor; text-anchor:middle; font-size:14px; font-weight:450; font-style:italic; }
+.study-stop .study-place { font-size:12px; font-weight:400; font-style:normal; }
 .study-stop use { color: #246b72; }
 .study-stop.active use { color: #a45d19; }
 html[data-theme="dark"] .study-stop use { color:#82d0cf; }
@@ -115,7 +115,6 @@ html[data-theme="dark"] .study-stop.active use { color:#f3bd78; }
       <li>2019–2023: PhD studies at the University of Galway, Ireland</li>
     </ol>
   </details>
-  <p class="study-note mt-2">Education totals use year ranges and exclude gaps between programmes. Percentages compare study years accumulated by the selected year with my current age. Study periods and degree award years are shown separately.</p>
 </section>
 
 <script>
