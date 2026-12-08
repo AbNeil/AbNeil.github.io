@@ -21,11 +21,9 @@ _styles: |
 .study-stage p{margin:0}
 .study-controls{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
 .study-controls input{accent-color:var(--ink);flex:1;min-width:10rem}
-.study-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:1.15rem 0}
-.study-stats div{border-top:1px solid var(--rail);padding-top:.55rem}
-.study-stats dt{font-size:.82rem;font-weight:600}
-.study-stats dd{font-size:clamp(1.15rem,3vw,1.65rem);font-weight:750;margin:0}
 .study-note{font-size:.85rem}
+.study-score{margin:1rem 0;padding:.65rem 0;border-block:1px solid var(--rail);font-size:1rem;line-height:1.55}
+.study-score > strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
 .study-story button:focus-visible,.study-story input:focus-visible{outline:2px solid var(--global-text-color,#222);outline-offset:3px}
 .study-story [hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.study-stage.study-step-in{animation:study-reveal 260ms ease-out}@keyframes study-reveal{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}}
@@ -51,7 +49,7 @@ _styles: |
 <section class="study-story" aria-labelledby="study-story-title">
   <p class="study-kicker">India · South Korea · Ireland</p>
   <h1 id="study-story-title">My education journey</h1>
-  <p>From starting school at age three in Srinagar to completing my PhD studies in Galway.</p>
+  <p>From school to university.</p>
   <div id="study-interactive" hidden>
     <div class="study-atlas">
       <div class="study-atlas-label"><strong>From Srinagar to Galway</strong><span>Illustrated route · not to scale</span></div>
@@ -60,6 +58,7 @@ _styles: |
           <pattern id="study-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="currentColor" opacity=".09"/></pattern>
           <symbol id="study-campus" viewBox="0 0 24 24"><path d="M2 10 12 4l10 6M4 10h16M6 11v7m6-7v7m6-7v7M3 20h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         </defs>
+        <g aria-hidden="true" opacity=".24"><rect x="0" y="16" width="138" height="158" fill="#edaa50"/><path d="M0 119h138" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="138" y="45" width="77" height="130" fill="#7eb9ad"/><path d="M138 130h77" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="215" y="28" width="116" height="147" fill="#e38681"/><path d="M215 124h116" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="331" y="12" width="119" height="163" fill="#86afdb"/><path d="M331 118h119" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="450" y="35" width="172" height="140" fill="#a59bc9"/><path d="M450 126h172" stroke="var(--global-bg-color,#fff)" stroke-width="2"/></g>
         <rect width="622" height="210" rx="16" fill="url(#study-grid)"/>
         <path class="study-trail-base" d="M65 128 Q119 61 188 94"/><path class="study-trail-done" d="M65 128 Q119 61 188 94" pathLength="1" stroke-dasharray="0 1"/>
         <path class="study-trail-base" d="M188 94 Q247 60 311 134"/><path class="study-trail-done" d="M188 94 Q247 60 311 134" pathLength="1" stroke-dasharray="0 1"/>
@@ -70,7 +69,7 @@ _styles: |
         <g class="study-stop"><circle cx="311" cy="134" r="17"/><use href="#study-campus" x="300" y="123" width="22" height="22"/><text x="311" y="172">BGSBU</text><text class="study-place" x="311" y="190">Jammu</text></g>
         <g class="study-stop"><circle cx="434" cy="69" r="17"/><use href="#study-campus" x="423" y="58" width="22" height="22"/><text x="434" y="107">Chonbuk</text><text class="study-place" x="434" y="125">South Korea</text></g>
         <g class="study-stop"><circle cx="557" cy="106" r="17"/><use href="#study-campus" x="546" y="95" width="22" height="22"/><text x="557" y="144">Galway</text><text class="study-place" x="557" y="162">Ireland</text></g>
-        <g id="study-traveller" style="transform:translate(65px,128px)"><circle r="8" class="study-moving-dot"/></g>
+        <g id="study-traveller" style="transform:translate(65px,128px)"><defs><clipPath id="study-portrait-clip"><circle cy="-21" r="17"/></clipPath></defs><path d="M0 0V-5" stroke="#ad6c1e" stroke-width="2"/><circle cy="-21" r="19" fill="#ad6c1e"/><image href="{{ '/assets/img/profile-ati-2026-clean.jpeg' | relative_url }}" x="-17" y="-38" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#study-portrait-clip)"/><circle r="4" class="study-moving-dot"/></g>
       </svg>
     </div>
     <ol class="study-route" aria-label="Jump to a milestone">
@@ -95,13 +94,9 @@ _styles: |
       <span style="--years:13;--tone:#35898b"></span><span style="--years:2;--tone:#5975a9"></span><span class="study-gap" style="--years:2"></span><span style="--years:4;--tone:#735b9b"></span><span class="study-gap" style="--years:2"></span><span style="--years:2;--tone:#a46350"></span><span class="study-gap" style="--years:3"></span><span style="--years:4;--tone:#397255"></span>
     </div>
     <p class="study-note">1991–2023 · Colour shows time in education; grey shows gaps between programmes.</p>
-    <dl class="study-stats">
-      <div><dt>Age that year</dt><dd id="study-age"></dd></div>
-      <div><dt>Years in education</dt><dd id="study-total"></dd></div>
-      <div><dt>Share of life by then</dt><dd id="study-share"></dd></div>
-    </dl>
+    <p class="study-score"><strong id="study-total"></strong> <span>years in education</span> <span aria-hidden="true">·</span> <strong id="study-share"></strong> <span>of my <strong id="study-age"></strong> years</span></p>
   </div>
-  <p><strong>25 years in education</strong> across five stages, or about <strong>71% of my first 35 years</strong>.</p>
+  <p><strong>25 years in education</strong> across five stages.</p>
   <details>
     <summary>View all milestones</summary>
     <ol>
@@ -112,7 +107,7 @@ _styles: |
       <li>2019–2023: PhD studies at the University of Galway, Ireland</li>
     </ol>
   </details>
-  <p class="study-note mt-2">Estimates use year ranges, exclude gaps between programmes and show the age reached in each calendar year. Study periods and degree award years are shown separately.</p>
+  <p class="study-note mt-2">Education totals use year ranges and exclude gaps between programmes. Percentages compare study years accumulated by the selected year with my current age. Study periods and degree award years are shown separately.</p>
 </section>
 
 <script>
@@ -144,6 +139,9 @@ _styles: |
     get('traveller').style.transform = 'translate(' + point.x + 'px,' + point.y + 'px)';
     stops.forEach((stop, i) => stop.classList.toggle('active', i === index));
   }
+  const today = new Date();
+  const beforeBirthday = today.getMonth() < 7 || (today.getMonth() === 7 && today.getDate() < 23);
+  const currentAge = today.getFullYear() - 1988 - Number(beforeBirthday);
   let timer = null;
   let lastStage;
   function render() {
@@ -155,9 +153,9 @@ _styles: |
     const total = milestones.reduce((sum, [start, end]) => sum + Math.max(0, Math.min(year, end) - start), 0);
     get('year-value').textContent = year;
     slider.setAttribute('aria-valuetext', year + ', age ' + age);
-    get('age').textContent = age;
+    get('age').textContent = currentAge;
     get('total').textContent = total;
-    get('share').textContent = Math.round(total / age * 100) + '%';
+    get('share').textContent = Math.round(total / currentAge * 100) + '%';
     if (lastStage !== index) {
       lastStage = index;
       get('period').textContent = milestone ? milestone[0] + '–' + milestone[1] : 'Between programmes';
