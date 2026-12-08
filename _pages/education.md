@@ -19,6 +19,10 @@ _styles: |
 .study-stage{border-inline-start:4px solid var(--ink);padding:.5rem 0 .5rem 1rem;margin:1rem 0;min-height:6rem}
 .study-stage h2{font-size:1.1rem;font-weight:450;font-style:italic;margin:.15rem 0}
 .study-stage p{margin:0}
+.study-stage{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.study-stage-copy{flex:1;min-width:12rem}
+.study-stage-media{width:clamp(5rem,22vw,12rem);height:6rem;object-fit:contain;border-radius:.35rem}
+.study-stage-media[hidden]{display:none}
 .study-controls{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
 .study-controls input{accent-color:var(--ink);flex:1;min-width:10rem}
 .study-note{font-size:.85rem}
@@ -32,8 +36,8 @@ _styles: |
 .study-atlas-label { display:flex; justify-content:space-between; gap:.45rem 1rem; flex-wrap:wrap; padding:.7rem 1rem 0; }
 .study-atlas-label span { font-size:.8rem; }
 #study-atlas { display:block; width:100%; height:auto; }
-#study-map-tiles { opacity:.33; pointer-events:none; }
-html[data-theme="dark"] #study-map-tiles { opacity:.19; }
+#study-map-tiles { opacity:.83; pointer-events:none; }
+html[data-theme="dark"] #study-map-tiles { opacity:.52; }
 .study-map-credit { text-align:right; padding:0 .65rem .35rem; font-size:.73rem; }
 .study-stop text { paint-order:stroke; stroke:var(--global-bg-color,#fff); stroke-width:3px; stroke-linejoin:round; }
 .study-trail-base,.study-trail-done { fill:none; stroke-width:3; stroke-linecap:round; }
@@ -71,17 +75,17 @@ html[data-theme="dark"] .study-stop.active use { color:#f3bd78; }
           <symbol id="study-icon-research" viewBox="0 0 24 24"><path d="M10 4h4m-3 0v6l-4 7a2 2 0 0 0 2 3h6a2 2 0 0 0 2-3l-4-7V4M9 15h6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         </defs>
         <g id="study-map-tiles" aria-hidden="true"></g>
-        <g aria-hidden="true" opacity=".24"><rect x="0" y="16" width="138" height="158" fill="#edaa50"/><path d="M0 119h138" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="138" y="45" width="77" height="130" fill="#7eb9ad"/><path d="M138 130h77" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="215" y="28" width="116" height="147" fill="#e38681"/><path d="M215 124h116" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="331" y="12" width="119" height="163" fill="#86afdb"/><path d="M331 118h119" stroke="var(--global-bg-color,#fff)" stroke-width="2"/><rect x="450" y="35" width="172" height="140" fill="#a59bc9"/><path d="M450 126h172" stroke="var(--global-bg-color,#fff)" stroke-width="2"/></g>
+
         <rect width="622" height="210" rx="16" fill="url(#study-grid)"/>
         <path class="study-trail-base" d="M65 128 Q119 61 188 94"/><path class="study-trail-done" d="M65 128 Q119 61 188 94" pathLength="1" stroke-dasharray="0 1"/>
         <path class="study-trail-base" d="M188 94 Q247 60 311 134"/><path class="study-trail-done" d="M188 94 Q247 60 311 134" pathLength="1" stroke-dasharray="0 1"/>
         <path class="study-trail-base" d="M311 134 Q367 35 434 69"/><path class="study-trail-done" d="M311 134 Q367 35 434 69" pathLength="1" stroke-dasharray="0 1"/>
         <path class="study-trail-base" d="M434 69 Q506 25 557 106"/><path class="study-trail-done" d="M434 69 Q506 25 557 106" pathLength="1" stroke-dasharray="0 1"/>
-        <g class="study-stop"><circle cx="65" cy="128" r="17"/><use href="#study-icon-school" x="54" y="117" width="22" height="22"/><text x="65" y="166">Burn Hall</text><text class="study-place" x="65" y="184">Srinagar</text></g>
-        <g class="study-stop"><circle cx="188" cy="94" r="17"/><use href="#study-icon-book" x="177" y="83" width="22" height="22"/><text x="188" y="132">IMI</text><text class="study-place" x="188" y="150">Srinagar</text></g>
-        <g class="study-stop"><circle cx="311" cy="134" r="17"/><use href="#study-icon-engineering" x="300" y="123" width="22" height="22"/><text x="311" y="172">BGSBU</text><text class="study-place" x="311" y="190">Jammu</text></g>
-        <g class="study-stop"><circle cx="434" cy="69" r="17"/><use href="#study-icon-masters" x="423" y="58" width="22" height="22"/><text x="434" y="107">Chonbuk</text><text class="study-place" x="434" y="125">South Korea</text></g>
-        <g class="study-stop"><circle cx="557" cy="106" r="17"/><use href="#study-icon-research" x="546" y="95" width="22" height="22"/><text x="557" y="144">Galway</text><text class="study-place" x="557" y="162">Ireland</text></g>
+        <g class="study-stop"><circle cx="65" cy="128" r="17"/><svg x="54" y="117" width="22" height="22" viewBox="36 26 136 132" overflow="hidden"><image href="{{ '/assets/img/education-burn-hall.webp' | relative_url }}" width="655" height="439"/></svg><text x="65" y="166">Burn Hall</text><text class="study-place" x="65" y="184">Srinagar</text></g>
+        <g class="study-stop"><circle cx="188" cy="94" r="17"/><image href="{{ '/assets/img/education-imi.webp' | relative_url }}" x="177" y="83" width="22" height="22" preserveAspectRatio="xMidYMid meet"/><text x="188" y="132">IMI</text><text class="study-place" x="188" y="150">Srinagar</text></g>
+        <g class="study-stop"><circle cx="311" cy="134" r="17"/><image href="{{ '/assets/img/education-bgsbu.png' | relative_url }}" x="300" y="123" width="22" height="22" preserveAspectRatio="xMidYMid meet"/><text x="311" y="172">BGSBU</text><text class="study-place" x="311" y="190">Jammu</text></g>
+        <g class="study-stop"><circle cx="434" cy="69" r="17"/><image href="{{ '/assets/img/education-jeonbuk.png' | relative_url }}" x="423" y="58" width="22" height="22" preserveAspectRatio="xMidYMid meet"/><text x="434" y="107">Chonbuk</text><text class="study-place" x="434" y="125">South Korea</text></g>
+        <g class="study-stop"><circle cx="557" cy="106" r="17"/><image href="{{ '/assets/img/education-galway-crest.webp' | relative_url }}" x="546" y="95" width="22" height="22" preserveAspectRatio="xMidYMid meet"/><text x="557" y="144">Galway</text><text class="study-place" x="557" y="162">Ireland</text></g>
         <g id="study-traveller" style="transform:translate(65px,128px)"><defs><clipPath id="study-portrait-clip"><circle cy="-21" r="17"/></clipPath></defs><path d="M0 0V-5" stroke="#ad6c1e" stroke-width="2"/><circle cy="-21" r="19" fill="#ad6c1e"/><image href="{{ '/assets/img/profile-ati-2026-clean.jpeg' | relative_url }}" x="-17" y="-38" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#study-portrait-clip)"/><circle r="4" class="study-moving-dot"/></g>
       </svg>
       <div class="study-map-credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></div>
@@ -94,9 +98,12 @@ html[data-theme="dark"] .study-stop.active use { color:#f3bd78; }
       <li><button type="button" data-year="2019">PhD</button></li>
     </ol>
     <div class="study-stage" id="study-stage">
+      <div class="study-stage-copy">
       <p id="study-period"></p>
       <h2 id="study-institution"></h2>
       <p id="study-location"></p>
+      </div>
+      <img id="study-media" class="study-stage-media" alt="" hidden>
     </div>
     <div class="study-controls">
       <button type="button" class="study-play" id="study-play">Play journey</button>
@@ -189,6 +196,13 @@ html[data-theme="dark"] .study-stop.active use { color:#f3bd78; }
   const beforeBirthday = today.getMonth() < 7 || (today.getMonth() === 7 && today.getDate() < 23);
   const currentAge = today.getFullYear() - 1988 - Number(beforeBirthday);
   let timer = null;
+  const stageMedia = [
+    ["{{ '/assets/img/education-burn-hall.webp' | relative_url }}", "Burn Hall School and its crest"],
+    ["{{ '/assets/img/education-imi.webp' | relative_url }}", "IMI crest"],
+    ["{{ '/assets/img/education-bgsbu.png' | relative_url }}", "Baba Ghulam Shah Badshah University crest"],
+    ["{{ '/assets/img/education-chonbuk-gate.webp' | relative_url }}", "Chonbuk National University entrance gate"],
+    ["{{ '/assets/img/education-galway-crest.webp' | relative_url }}", "University of Galway crest"]
+  ];
   let lastStage;
   function render() {
     const year = Number(slider.value);
@@ -204,6 +218,13 @@ html[data-theme="dark"] .study-stop.active use { color:#f3bd78; }
     get('share').textContent = Math.round(total / currentAge * 100) + '%';
     if (lastStage !== index) {
       lastStage = index;
+      const media = get('media');
+      media.hidden = index < 0;
+      if (index >= 0) {
+        const [src, alt] = stageMedia[index];
+        media.src = src;
+        media.alt = alt;
+      }
       get('period').textContent = milestone ? milestone[0] + '–' + milestone[1] : 'Between programmes';
       get('institution').textContent = milestone ? milestone[2] : 'Between education milestones';
       get('location').textContent = milestone ? milestone[3] : 'The education total stays unchanged during gaps.';
